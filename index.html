@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Flashlight Pro™ — Satire Demo (No Real Payments)</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  :root{
+    --bg:#0b0c0f;
+    --panel:#111318;
+    --gold:#ffcc33;
+    --gold-dim:#c99f1e;
+    --white:#f5f5f0;
+    --gray:#8a8d94;
+    --danger:#ff5b5b;
+  }
+  *{box-sizing:border-box;}
+  html,body{
+    margin:0;
+    height:100%;
+    background:#000;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .phone{
+    width:390px;
+    max-width:100vw;
+    height:844px;
+    max-height:100vh;
+    background:radial-gradient(circle at 50% 0%, #1a1c22, #000 70%);
+    position:relative;
+    overflow:hidden;
+    color:var(--white);
+    display:flex;
+    flex-direction:column;
+  }
+  .status{
+    display:flex;
+    justify-content:space-between;
+    padding:14px 24px 0;
+    font-size:15px;
+    font-weight:600;
+    color:#eee;
+    opacity:.85;
+  }
+  .banner{
+    text-align:center;
+    margin-top:30px;
+    font-size:13px;
+    letter-spacing:3px;
+    color:var(--gray);
+    text-transform:uppercase;
+  }
+  .banner span{color:var(--danger); font-weight:700;}
+
+  .content{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    padding:20px 28px 0;
+    text-align:center;
+    position:relative;
+  }
+  .lock-badge{
+    font-size:26px;
+    margin-bottom:6px;
+  }
+  .product-name{
+    font-size:15px;
+    color:var(--gold);
+    letter-spacing:1px;
+    font-weight:700;
+    margin-bottom:18px;
+    text-transform:uppercase;
+  }
+  .price{
+    font-size:72px;
+    font-weight:800;
+    color:var(--gold);
+    text-shadow:0 0 40px rgba(255,204,51,.55);
+    line-height:1;
+    margin-bottom:14px;
+    letter-spacing:-1px;
+  }
+  .subline{
+    font-size:15px;
+    color:var(--white);
+    font-weight:600;
+    margin-bottom:2px;
+  }
+  .subline.dim{
+    color:var(--gray);
+    font-weight:400;
+    font-size:13.5px;
+    margin-bottom:22px;
+  }
+
+  .perks{
+    width:100%;
+    background:rgba(255,255,255,.04);
+    border:1px solid rgba(255,204,51,.15);
+    border-radius:16px;
+    padding:16px 18px;
+    text-align:left;
+    margin-bottom:22px;
+  }
+  .perk{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:14px;
+    color:#d8d8d2;
+    padding:7px 0;
+  }
+  .perk .ico{width:18px;text-align:center;opacity:.9;}
+
+  .cta{
+    width:100%;
+    background:linear-gradient(180deg, #ffe066, var(--gold-dim));
+    color:#2a1e00;
+    border:none;
+    padding:16px;
+    border-radius:14px;
+    font-size:16px;
+    font-weight:800;
+    letter-spacing:.3px;
+    cursor:pointer;
+    box-shadow:0 8px 24px rgba(255,204,51,.35);
+    transition:transform .12s ease, box-shadow .12s ease;
+    animation:pulse 1.8s ease-in-out infinite;
+  }
+  .cta:hover{ transform:translateY(-1px); }
+  .cta:active{ transform:translateY(1px) scale(.99); }
+  @keyframes pulse{
+    0%,100%{ box-shadow:0 8px 24px rgba(255,204,51,.35); }
+    50%{ box-shadow:0 8px 34px rgba(255,204,51,.6); }
+  }
+
+  .restore{
+    margin-top:14px;
+    font-size:12px;
+    color:var(--gray);
+    text-decoration:underline;
+    cursor:pointer;
+  }
+  .fineprint{
+    margin-top:6px;
+    font-size:10.5px;
+    color:#5c5e64;
+  }
+
+  .close-x{
+    position:absolute;
+    top:14px;
+    right:18px;
+    width:30px;
+    height:30px;
+    border-radius:50%;
+    background:rgba(255,255,255,.08);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:15px;
+    color:#999;
+    cursor:pointer;
+    user-select:none;
+  }
+  .close-x:hover{ background:rgba(255,255,255,.16); color:#fff; }
+
+  /* --- toggle screen --- */
+  .screen{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+  }
+  .hidden{ display:none !important; }
+
+  .torch-content{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+  }
+  .torch-title{
+    font-size:13px;
+    letter-spacing:4px;
+    color:var(--gray);
+    text-transform:uppercase;
+    position:absolute;
+    top:60px;
+  }
+  .torch-glow{
+    width:180px;
+    height:180px;
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:radial-gradient(circle, rgba(255,255,255,.06), transparent 70%);
+    margin-bottom:60px;
+    transition:background .4s ease, box-shadow .4s ease;
+  }
+  .torch-glow .bulb{
+    font-size:70px;
+    filter:drop-shadow(0 0 0px rgba(255,255,255,0));
+    transition:filter .4s ease;
+  }
+  .torch-glow.lit{
+    background:radial-gradient(circle, rgba(255,247,200,.9), rgba(255,230,120,.25) 55%, transparent 75%);
+    box-shadow:0 0 120px 40px rgba(255,244,190,.55);
+  }
+  .torch-glow.lit .bulb{
+    filter:drop-shadow(0 0 25px rgba(255,244,190,.95));
+  }
+
+  .toggle-row{
+    display:flex;
+    gap:14px;
+    width:100%;
+    padding:0 28px;
+  }
+  .toggle-btn{
+    flex:1;
+    padding:16px 0;
+    border-radius:14px;
+    text-align:center;
+    font-weight:800;
+    font-size:15px;
+    letter-spacing:.3px;
+    cursor:pointer;
+    border:1px solid rgba(255,255,255,.1);
+    background:rgba(255,255,255,.05);
+    color:#aaa;
+    transition:all .2s ease;
+  }
+  .toggle-btn.on{
+    background:linear-gradient(180deg,#ffe066,var(--gold-dim));
+    color:#2a1e00;
+    border:none;
+  }
+  .toggle-btn.on.active{
+    box-shadow:0 8px 24px rgba(255,204,51,.45);
+  }
+
+  /* whiteout flash overlay */
+  .whiteout{
+    position:absolute;
+    inset:0;
+    background:#fff;
+    opacity:0;
+    pointer-events:none;
+    z-index:50;
+    transition:opacity .18s ease;
+  }
+  .whiteout.flash{
+    opacity:1;
+    transition:opacity .05s ease;
+  }
+
+  .caption{
+    text-align:center;
+    font-size:12px;
+    color:#666;
+    padding:14px 24px 20px;
+  }
+
+  /* --- toast --- */
+  .toast{
+    position:absolute;
+    left:50%;
+    bottom:120px;
+    transform:translateX(-50%) translateY(20px);
+    background:#1c1e24;
+    border:1px solid rgba(255,255,255,.1);
+    color:#fff;
+    padding:12px 18px;
+    border-radius:12px;
+    font-size:13px;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .25s ease, transform .25s ease;
+    text-align:center;
+    max-width:280px;
+  }
+  .toast.show{
+    opacity:1;
+    transform:translateX(-50%) translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<div class="phone">
+  <div class="whiteout" id="whiteout"></div>
+
+  <div class="status">
+    <span>4:17</span>
+    <span>🔋📶</span>
+  </div>
+
+  <!-- SCREEN 1: normal-looking flashlight toggle -->
+  <div class="screen" id="torchScreen">
+    <div class="torch-content">
+      <div class="torch-title">Flashlight</div>
+      <div class="torch-glow" id="torchGlow"><div class="bulb">🔦</div></div>
+    </div>
+    <div class="toggle-row">
+      <div class="toggle-btn on" id="onBtn" onclick="turnOn()">ON</div>
+      <div class="toggle-btn" id="offBtn" onclick="turnOff()">OFF</div>
+    </div>
+    <div class="caption" id="torchCaption">Tap ON.</div>
+  </div>
+
+  <!-- SCREEN 2: the paywall gotcha -->
+  <div class="screen hidden" id="paywallScreen">
+    <div class="banner">flashlight <span>· locked on</span></div>
+
+    <div class="content">
+      <div class="close-x" onclick="tryClose()">✕</div>
+
+      <div class="lock-badge">🔒</div>
+      <div class="product-name">Flashlight Pro™</div>
+
+      <div class="price">$499</div>
+      <div class="subline">One-time payment to turn it off</div>
+      <div class="subline dim">Turning it on was free.<br>Turning it off is a premium experience.</div>
+
+      <div class="perks">
+        <div class="perk"><span class="ico">⏻</span> Unlock the legendary OFF button</div>
+        <div class="perk"><span class="ico">∞</span> Unlimited off presses, forever</div>
+        <div class="perk"><span class="ico">🔋</span> Save your battery (eventually)</div>
+        <div class="perk"><span class="ico">🌙</span> Priority access to darkness</div>
+      </div>
+
+      <button class="cta" onclick="showToast('Nice try. This button is decorative — like your last three subscriptions.')">
+        Unlock OFF — $499.00
+      </button>
+      <div class="restore" onclick="showToast('There is nothing to restore. You never bought anything. That was the joke.')">Restore Purchases</div>
+      <div class="fineprint">Best value · 0.0004¢ per lumen per day</div>
+    </div>
+
+    <div class="caption">This is a parody. No payment info is collected. The real "off switch" is your browser's close tab button.</div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+</div>
+
+<script>
+function turnOn(){
+  const glow = document.getElementById('torchGlow');
+  const onBtn = document.getElementById('onBtn');
+  const caption = document.getElementById('torchCaption');
+
+  glow.classList.add('lit');
+  onBtn.classList.add('active');
+  caption.textContent = 'On. Now try turning it off.';
+}
+
+function turnOff(){
+  const glow = document.getElementById('torchGlow');
+  if(!glow.classList.contains('lit')){
+    showTorchHint('Turn it on first, genius.');
+    return;
+  }
+
+  const white = document.getElementById('whiteout');
+  const torchScreen = document.getElementById('torchScreen');
+  const paywallScreen = document.getElementById('paywallScreen');
+
+  white.classList.add('flash');
+  setTimeout(()=>{
+    torchScreen.classList.add('hidden');
+    paywallScreen.classList.remove('hidden');
+    white.classList.remove('flash');
+  }, 160);
+}
+
+function showTorchHint(msg){
+  const caption = document.getElementById('torchCaption');
+  caption.textContent = msg;
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(()=> t.classList.remove('show'), 2600);
+}
+function tryClose(){
+  showToast("You found the real off switch. It's called closing the tab. Congratulations.");
+}
+</script>
+
+</body>
+</html>
